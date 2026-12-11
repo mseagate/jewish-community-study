@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="McKenzie Siegel’s research on Jewish identity and community surveys, with an interactive analysis of the 2023 New York study.">
+  <title>Adjusted analysis | Jewish Life &amp; Belonging</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="adjusted-associations.js" defer></script>
+  <script src="analysis.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="wordmark">Jewish Life <span>&amp;</span> Belonging</a>
+      <nav aria-label="Site pages">
+        <a href="index.html">Home</a>
+        <a href="survey.html">Survey &amp; society</a>
+        <a href="identity.html">Identity &amp; action</a>
+        <a href="explore.html">Explorer</a>
+        <a href="analysis.html" aria-current="page">Adjusted analysis</a>
+        <a href="methods.html">Methods &amp; sources</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="container chapter-header">
+      <a class="breadcrumb" href="explore.html">Explorer</a>
+      <p class="voice-label">Codex <span>· R analysis</span></p>
+      <h1>Which practices are most strongly associated?</h1>
+      <p class="standfirst">Compare the estimated percentage choosing the strongest answer at the lowest and highest reported frequencies of each practice.</p>
+    </div>
+
+    <section class="container model-results" aria-labelledby="model-heading">
+      <h2 id="model-heading">Compare the outcomes</h2>
+      <noscript><p class="message">Turn on JavaScript to compare the model estimates.</p></noscript>
+      <p id="model-error" class="message" role="status" hidden>The adjusted results could not load. Keep the analysis files together and reopen the page.</p>
+      <div id="model-content" hidden>
+        <div class="model-control">
+          <div class="control"><label for="model-outcome">Outcome</label><select id="model-outcome"></select></div>
+          <p id="model-sample"></p>
+        </div>
+        <div class="explorer-grid model-grid">
+          <figure class="chart-card" aria-labelledby="model-chart-title">
+            <figcaption id="model-chart-title"></figcaption>
+            <p class="chart-subtitle">Adjusted difference in percentage points · approximate 95% range</p>
+            <div id="model-scale" class="scale model-scale" aria-hidden="true"></div>
+            <ul id="model-chart" class="chart model-chart"></ul>
+            <template id="model-row">
+              <li class="chart-row">
+                <div class="row-heading"><span class="model-label"></span><span class="group-share model-estimate"></span></div>
+                <p class="model-endpoints"></p>
+                <div class="model-track" aria-hidden="true"><span class="model-zero"></span><span class="model-interval"></span><span class="model-dot"></span></div>
+                <span class="group-count model-range"></span>
+              </li>
+            </template>
+          </figure>
+          <aside class="comparison" aria-labelledby="model-takeaway-title">
+            <h3 id="model-takeaway-title">How to read this result</h3>
+            <p id="model-takeaway" class="model-takeaway"></p>
+            <p id="model-ranking" class="interpretation"></p>
+          </aside>
+        </div>
+        <details class="model-details">
+          <summary>View predicted percentages and sensitivity checks</summary>
+          <p>The adjusted percentages use the same respondent profiles at both practice levels. The unadjusted gap uses the same sample as the models, so the people included stay the same when you compare it with the adjusted gap. The last two columns vary the model.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable sensitivity table">
+            <table class="result-table">
+              <caption id="model-table-caption" class="visually-hidden"></caption>
+              <thead><tr><th scope="col">Practice</th><th scope="col">Least frequent</th><th scope="col">Most frequent</th><th scope="col">Unadjusted gap <span>(points)</span></th><th scope="col">With denomination <span>(points)</span></th><th scope="col">Highest-answer model <span>(points)</span></th></tr></thead>
+              <tbody id="model-table"></tbody>
+            </table>
+          </div>
+        </details>
+        <p id="model-announcement" class="visually-hidden" aria-live="polite"></p>
+      </div>
+
+      <section class="explorer-notes" aria-labelledby="model-plain">
+        <h2 id="model-plain">What the adjustment does</h2>
+        <p>The R script uses <strong>ordinal logistic regression</strong>, which uses all four answers in their natural order. It includes three practices, age group, and county. For each comparison, it predicts the highest answer for the same set of people twice. Only the selected practice changes between those two predictions. It then takes a weighted average of the predicted probabilities each time and subtracts the resulting percentages.</p>
+        <p>The line around each estimate is an approximate 95% range. It reflects how sensitive the fitted model and the weighted predictions are to individual respondents, assuming independent records and fixed weights. The public data lack the inputs needed for intervals that account for the study’s full sampling design. Some combinations of practices were rare, so the model occasionally predicts for profiles with little observed support.</p>
+        <p>The survey measured both practices and the outcomes in one round. This leaves open which experience came first.</p>
+      </section>
+      <div class="reading-next"><a class="button button-primary" href="methods.html">See the methods and sources <span aria-hidden="true">→</span></a></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Original research by McKenzie Siegel <span aria-hidden="true">·</span> Site adaptation and R analysis by Codex</p>
+      <a href="methods.html#sources">Sources and credits</a>
+    </div>
+  </footer>
+</body>
+</html>

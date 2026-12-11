@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="McKenzie Siegel’s research on Jewish identity and community surveys, with an interactive analysis of the 2023 New York study.">
+  <title>Survey explorer | Jewish Life &amp; Belonging</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="survey-summaries.js" defer></script>
+  <script src="explorer.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="wordmark">Jewish Life <span>&amp;</span> Belonging</a>
+      <nav aria-label="Site pages">
+        <a href="index.html">Home</a>
+        <a href="survey.html">Survey &amp; society</a>
+        <a href="identity.html">Identity &amp; action</a>
+        <a href="explore.html" aria-current="page">Explorer</a>
+        <a href="analysis.html">Adjusted analysis</a>
+        <a href="methods.html">Methods &amp; sources</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="container chapter-header">
+      <a class="breadcrumb" href="identity.html">Identity &amp; action</a>
+      <p class="voice-label">Codex <span>· R analysis</span></p>
+      <h1>Explore the survey answers</h1>
+      <p class="standfirst">Choose a practice, an outcome, and a survey answer. The bars show how common that answer was among people in each practice group.</p>
+    </div>
+
+    <section id="results" class="container explorer" aria-labelledby="explorer-title">
+      <h2 id="explorer-title" class="visually-hidden">Compare practices and outcomes</h2>
+      <noscript><p class="message">Turn on JavaScript to use the survey explorer.</p></noscript>
+      <p id="data-error" class="message" role="status" hidden>The survey summaries could not load. Keep the explorer files together and reopen the page.</p>
+      <div id="explorer-content" hidden>
+        <form class="controls" id="explorer-controls" aria-label="Choose a survey comparison">
+          <div class="control">
+            <label for="behavior">Practice or activity</label>
+            <select id="behavior" name="behavior"></select>
+          </div>
+          <div class="control">
+            <label for="outcome">Outcome</label>
+            <select id="outcome" name="outcome"></select>
+          </div>
+          <div class="control">
+            <label for="answer">Survey answer to compare</label>
+            <select id="answer" name="answer"></select>
+          </div>
+        </form>
+
+        <div class="explorer-grid">
+          <figure class="chart-card" aria-labelledby="chart-title">
+            <figcaption id="chart-title"></figcaption>
+            <p id="chart-subtitle" class="chart-subtitle"></p>
+            <div class="scale" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+            <ul id="chart" class="chart"></ul>
+            <template id="chart-row">
+              <li class="chart-row">
+                <div class="row-heading"><span class="group-label"></span><span class="group-share"></span></div>
+                <div class="track" aria-hidden="true"><div class="bar"></div></div>
+                <span class="group-count"></span>
+              </li>
+            </template>
+            <p id="sample" class="chart-note"></p>
+          </figure>
+
+          <aside class="comparison" aria-labelledby="comparison-title">
+            <h3 id="comparison-title">Difference between groups</h3>
+            <p id="gap" class="gap"></p>
+            <p id="gap-unit" class="gap-unit">percentage points</p>
+            <p id="gap-description" class="gap-description"></p>
+            <p class="interpretation">These comparisons use survey weights and include the people who answered both questions. The adjusted analysis also accounts for age, county, and the other two practices.</p>
+          </aside>
+        </div>
+        <div class="coverage">
+          <h3>Who is included?</h3>
+          <div><p id="behavior-note"></p><p id="outcome-note"></p></div>
+        </div>
+        <p class="visually-hidden" aria-live="polite" id="announcement"></p>
+      </div>
+
+      <div class="explorer-notes">
+        <h2>How to read the chart</h2>
+        <p>Try <strong>Jewish programs → Community connection → A lot</strong>. Among people who answered both questions, 8.2% of those who never attended programs and 87.2% of those who attended weekly or more answered “A lot.” The gap is about 79 percentage points. A percentage point is the difference between two percentages. Each bar gives respondents the influence assigned by the study’s adult weight.</p>
+        <p>People who frequently attend programs may also attend services or mark Shabbat more often. The next page shows how the estimated gaps change when the model accounts for these other practices, age, and county.</p>
+      </div>
+      <div class="reading-next"><a class="button button-primary" href="analysis.html">Compare the adjusted results <span aria-hidden="true">→</span></a></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Original research by McKenzie Siegel <span aria-hidden="true">·</span> Site adaptation and R analysis by Codex</p>
+      <a href="methods.html#sources">Sources and credits</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="McKenzie Siegel’s research on Jewish identity and community surveys, with an interactive analysis of the 2023 New York study.">
+  <title>Methods and sources | Jewish Life &amp; Belonging</title>
+  <link rel="stylesheet" href="site.css">
+
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="wordmark">Jewish Life <span>&amp;</span> Belonging</a>
+      <nav aria-label="Site pages">
+        <a href="index.html">Home</a>
+        <a href="survey.html">Survey &amp; society</a>
+        <a href="identity.html">Identity &amp; action</a>
+        <a href="explore.html">Explorer</a>
+        <a href="analysis.html">Adjusted analysis</a>
+        <a href="methods.html" aria-current="page">Methods &amp; sources</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <article class="container essay">
+      <header class="chapter-header">
+        <a class="breadcrumb" href="analysis.html">Adjusted analysis</a>
+        <p class="voice-label">Codex <span>· Methods and source notes</span></p>
+        <h1>Methods and sources</h1>
+        <p class="standfirst">How the survey answers become comparisons, and how to reproduce them in R.</p>
+      </header>
+
+      <section class="essay-section" id="routing" aria-labelledby="routing-title">
+        <h2 id="routing-title">Who was included?</h2>
+        <p>The study covers the five New York City boroughs and Nassau, Suffolk, and Westchester counties. The analysis starts with 5,499 people who responded for themselves, were classified as Jewish by the study, and had a positive adult respondent weight (<code>resp_jhhwt</code>). The weight sets how much each person contributes to an estimate. The explorer keeps valid answers to the two selected questions. Adjusted models require valid answers for all three practices, their own outcome, age, county, and denomination. Denomination is required so the main model and its denomination check use the same respondents.</p>
+        <dl class="measure-list">
+          <div><dt>Community connection · Q85</dt><dd><code>nyjcommunity</code>. Four answers from “Not at all” to “A lot.” Valid in the full starting sample for 5,449 respondents. Codebook row 76.</dd></div>
+          <div><dt>Identity importance · Q86d</dt><dd><code>jimport</code>. Four answers from “Not at all” to “A great deal.” Only one of the two online and phone forms included this item. Valid paper answers also appear. There are 2,893 valid responses in the starting sample. Codebook rows 5 and 79.</dd></div>
+          <div><dt>Programs, prayer, and Shabbat · Q87, Q94, Q99</dt><dd><code>jprograms</code>, <code>jprayer</code>, <code>shabbat</code>. Some forms skipped these questions, including the Haredi-specific route. The models exclude skips and answers outside the activity scales. Codebook rows 101, 106, and 111, and the adult Stata file’s value labels.</dd></div>
+        </dl>
+        <p>The 2023 weight is applied to the available answers. The identity item’s different questionnaire routes can change who is represented, and a dedicated weight for combining these forms was unavailable in the files reviewed. <a href="https://communitystudy.ujafedny.org/methodology">UJA and SSRS study methodology</a>.</p>
+      </section>
+
+      <section class="essay-section" aria-labelledby="fit-title">
+        <h2 id="fit-title">How the models are fitted</h2>
+        <ol class="method-steps">
+          <li><strong>Use all four answers.</strong> Ordinal logistic regression compares the odds of answering above each cutoff. The proportional-odds assumption gives each predictor the same estimated association, on the odds scale, at all three cutoffs.</li>
+          <li><strong>Include the practices together.</strong> The model includes programs, prayer services, marking Shabbat, age group, and county. The practices enter as categories so the model can give different sizes to the changes between adjacent answers.</li>
+          <li><strong>Put the comparisons in percentages.</strong> For each practice, R predicts the highest answer at the two endpoint levels while keeping other recorded answers fixed. It averages the probabilities using the survey weights. The gap is higher-frequency minus lower-frequency.</li>
+          <li><strong>Use checks to gauge how sensitive the findings are.</strong> The top-answer model estimates the chance of giving the highest answer without imposing a common association across the other cutoffs. Adding denomination checks whether the estimates shift when we account for broader denominational differences.</li>
+        </ol>
+        <p>Approximate 95% ranges are the estimate plus or minus 1.96 standard errors. A <strong>standard error</strong> measures the estimated variability of a result. R uses each respondent’s contribution to the fitted model and to the weighted average, a calculation called <strong>linearization</strong>. This procedure treats respondents as independent and holds the weights fixed. The ranges omit uncertainty from the original sampling strata and weight construction. <a href="https://stat.ethz.ch/R-manual/R-devel/library/MASS/help/polr.html">R documentation for the ordered models</a>.</p>
+      </section>
+
+      <section class="essay-section" aria-labelledby="reproduce-title">
+        <h2 id="reproduce-title">Reproduce the figures</h2>
+        <p>Download the public adult file from the DataBank and keep it locally. In the R console, install <code>haven</code> to read the file, <code>jsonlite</code> to export summaries, and <code>sandwich</code> to calculate respondent contributions to the fitted model. R’s recommended <code>MASS</code> package fits the ordered models.</p>
+        <pre><code>install.packages(c("haven", "jsonlite", "sandwich"))</code></pre>
+        <p>Run these commands from the project folder. Replace the example file path with your adult file’s path.</p>
+        <pre><code>Rscript R/00_audit.R "path/to/adults.dta"
+Rscript R/01_community_connection.R "path/to/adults.dta"
+Rscript R/02_build_explorer_data.R "path/to/adults.dta"
+Rscript R/03_adjusted_associations.R "path/to/adults.dta"</code></pre>
+        <p>The first two scripts check the coding and reproduce the starting chart. The last two write aggregate data into <code>docs/</code>, where the site can read it. The original survey records stay in their local file.</p>
+      </section>
+
+      <section class="essay-section" aria-labelledby="follow-title">
+        <h2 id="follow-title">Can later waves help with direction?</h2>
+        <p>UJA recontacted respondents in 2024 and 2025. Its reports repeat the identity and connection items and compare program and prayer attendance in 2023 and 2025. With linked records and appropriate weights, a later project could compare both directions over time. Public results were available for this project, while the matching individual records were unavailable from the public listings reviewed. <a href="https://communitystudy.ujafedny.org/topic-areas/2025-follow-study">UJA recontact study</a>.</p>
+      </section>
+
+      <section class="essay-section" id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Sources and credits</h2>
+        <ul class="source-list">
+          <li>McKenzie Siegel, <cite><a href="survey-paper.html">The Data of Identity: Jewish Community Surveys and the Industry of Identity</a></cite>. Data, Culture, and Society class paper. Excerpt locators use PDF pages.</li>
+          <li>McKenzie Siegel, <cite><a href="identity-paper.html">Measuring Identity and Action Through the 2023 Jewish Community Study of New York</a></cite>. Statistics II class paper. Excerpt locators use PDF pages.</li>
+          <li>UJA-Federation and SSRS. <a href="https://www.jewishdatabank.org/databank/search-results/study/1274">Public adult data, codebook, household questionnaire, and weighting documentation</a>.</li>
+          <li>UJA-Federation and SSRS. <a href="https://communitystudy.ujafedny.org/topic-areas/jewish-engagement-community-connections">Jewish Engagement and Community Connections</a>.</li>
+        </ul>
+        <p>McKenzie Siegel’s featured passages appear verbatim with PDF page citations and link to the full papers. Codex notes appear alongside highlighted passages in the papers. Statistical analysis on the site is credited to Codex.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Original research by McKenzie Siegel <span aria-hidden="true">·</span> Site adaptation and R analysis by Codex</p>
+      <a href="methods.html#sources">Sources and credits</a>
+    </div>
+  </footer>
+</body>
+</html>

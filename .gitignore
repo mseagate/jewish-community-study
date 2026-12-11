@@ -1,0 +1,11 @@
+/data/
+.Rhistory
+.RData
+.Rproj.user/
+*.dta
+*.sav
+*.zsav
+*.por
+*.rds
+*.zip
+
